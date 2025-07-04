@@ -25,7 +25,7 @@ public class SecurityConfig {
                 .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 .and()
                 .authorizeHttpRequests()
-                .requestMatchers("/api/users/register", "/api/users/verify", "/api/users/login", "/swagger-ui/**").permitAll()
+                .requestMatchers("/api/users/register", "/api/users/verify", "/api/users/login", "/swagger-ui/**", "**").permitAll()
                 .requestMatchers("/api/test").hasRole("USER")
                 .anyRequest().authenticated()
                 .and()
